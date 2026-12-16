@@ -1,0 +1,24 @@
+{
+  "input": "data/processed/multimodal_cohort_phase1.csv",
+  "phase2_results": "reports/phase2/results.json",
+  "input_release": "GDC Data Release 46.0",
+  "upstream_commit": "bedf65fff2aba73da0a7ac9aaed4ce21d55f6851",
+  "analysis_date": "2026-12-16",
+  "primary_gene": "MKI67",
+  "genes": ["MKI67", "ESR1", "PGR", "ERBB2"],
+  "early_stage": ["I", "II"],
+  "advanced_stage": ["III", "IV"],
+  "stages": ["I", "II", "III", "IV"],
+  "alpha": 0.05,
+  "confidence_level": 0.95,
+  "seed": 20261216,
+  "bootstrap_resamples": 10000,
+  "simulation_sizes": [25, 100, 400],
+  "test_plan": {
+    "gene_family": "Four two-sided Welch tests of mean log2 expression: advanced minus early; Benjamini-Hochberg across these four tests.",
+    "secondary_family": "Two-sided pooled-z test of advanced-stage proportions above versus at/below the frozen Phase 2 MKI67 median, and Welch one-way ANOVA across four stages; Holm adjustment across these two tests.",
+    "diagnostics": "Classical ANOVA and median-centered Levene are diagnostics/sensitivity analyses, not extra discovery claims; no post-hoc pair selection.",
+    "intervals": "All intervals are marginal 95% intervals, not simultaneous or multiplicity-adjusted.",
+    "timing": "Plan fixed before computing Phase 3 inferential results; not a prospective registration, and Phase 1/2 descriptive results were already known."
+  }
+}
